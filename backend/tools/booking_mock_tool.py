@@ -1,0 +1,1 @@
+"""Mock booking tool placeholder."""
