@@ -7,6 +7,12 @@ export interface PlanRequest {
   message: string;
 }
 
+export interface PlanResponse {
+  intent: Record<string, unknown>;
+  trace: string[];
+  plan: Record<string, unknown>;
+}
+
 export interface ExecuteRequest {
   plan_id: string;
   plan: unknown;
@@ -22,14 +28,14 @@ async function request<T>(path: string, options: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
-    throw new Error(`Request failed: ${response.status}`);
+    throw new Error(`请求失败（${response.status}）`);
   }
 
   return response.json() as Promise<T>;
 }
 
 export function createPlan(payload: PlanRequest) {
-  return request("/api/plan", {
+  return request<PlanResponse>("/api/plan", {
     method: "POST",
     body: JSON.stringify(payload),
   });

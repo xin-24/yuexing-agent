@@ -104,6 +104,24 @@ h2 {
   margin-bottom: 16px;
 }
 
+.request-form {
+  display: grid;
+}
+
+.request-label {
+  margin-bottom: 8px;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.request-error {
+  margin: -6px 0 14px;
+  color: #b42318;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .trace-list {
   padding-left: 20px;
   line-height: 1.8;

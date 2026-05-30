@@ -8,7 +8,7 @@
 - [✅] 后端 Mock 数据
 - [✅] POST /api/plan
 - [✅] POST /api/execute
-- [ ] 前端输入框
+- [✅] 前端输入框
 - [ ] 前端场景切换
 - [ ] 前端 Agent Trace 展示
 - [ ] 前端方案卡片展示
