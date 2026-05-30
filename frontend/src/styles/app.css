@@ -65,11 +65,37 @@ h2 {
   margin-bottom: 16px;
 }
 
+.scenario-section {
+  margin-bottom: 16px;
+}
+
+.scenario-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.scenario-label,
+.scenario-current {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.scenario-label {
+  color: #344054;
+  font-weight: 700;
+}
+
+.scenario-current {
+  color: #54756b;
+}
+
 .scenario-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-bottom: 16px;
 }
 
 .scenario-switch button,
@@ -82,11 +108,32 @@ h2 {
   cursor: pointer;
 }
 
+.scenario-switch button {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  text-align: left;
+}
+
+.scenario-switch small {
+  color: #667085;
+  font-size: 12px;
+}
+
 .scenario-switch button.active,
 .primary-button {
   border-color: #24745d;
   background: #24745d;
   color: #ffffff;
+}
+
+.scenario-switch button.active small {
+  color: #d1fae5;
+}
+
+.scenario-switch button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .primary-button:disabled {

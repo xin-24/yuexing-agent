@@ -18,6 +18,10 @@ function App() {
   const [errorMessage, setErrorMessage] = useState("");
 
   function handleScenarioChange(nextScenario: Scenario) {
+    if (nextScenario === scenario) {
+      return;
+    }
+
     setScenario(nextScenario);
     setMessage(demoMessages[nextScenario]);
     setTraceItems([]);
@@ -54,7 +58,11 @@ function App() {
           <p className="eyebrow">约行 Agent</p>
           <h1>本地生活规划执行 Demo</h1>
         </div>
-        <ScenarioSwitch value={scenario} onChange={handleScenarioChange} />
+        <ScenarioSwitch
+          disabled={isPlanning}
+          value={scenario}
+          onChange={handleScenarioChange}
+        />
         <form className="request-form" onSubmit={handleSubmit}>
           <label className="request-label" htmlFor="trip-request">
             告诉我你的出行需求
