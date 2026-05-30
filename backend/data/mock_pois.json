@@ -1,0 +1,68 @@
+[
+  {
+    "id": "poi_family_001",
+    "name": "云朵亲子探索馆",
+    "type": "indoor_playground",
+    "distance_km": 3.2,
+    "duration_minutes": 90,
+    "child_friendly": true,
+    "tags": ["亲子", "室内", "互动体验", "5岁友好"],
+    "why_recommended": "距离近、室内活动稳定，适合 5 岁孩子下午放电，也方便家长陪同。",
+    "mock_address": "上海市浦东新区锦绣路 100 弄 3 号"
+  },
+  {
+    "id": "poi_family_002",
+    "name": "小鹿自然科普花园",
+    "type": "nature_education",
+    "distance_km": 5.6,
+    "duration_minutes": 80,
+    "child_friendly": true,
+    "tags": ["亲子", "自然科普", "轻松步行", "拍照"],
+    "why_recommended": "节奏轻松，孩子可以观察植物和昆虫，适合半日行程里安排一段户外体验。",
+    "mock_address": "上海市浦东新区芳甸路 888 号"
+  },
+  {
+    "id": "poi_family_003",
+    "name": "星河儿童剧场",
+    "type": "children_theater",
+    "distance_km": 6.8,
+    "duration_minutes": 70,
+    "child_friendly": true,
+    "tags": ["亲子", "儿童剧", "室内", "安静"],
+    "why_recommended": "演出时长适中，室内环境可控，适合下午安排一场不用太赶的亲子活动。",
+    "mock_address": "上海市浦东新区丁香路 425 号"
+  },
+  {
+    "id": "poi_family_004",
+    "name": "彩虹手作工坊",
+    "type": "craft_workshop",
+    "distance_km": 2.4,
+    "duration_minutes": 60,
+    "child_friendly": true,
+    "tags": ["亲子", "手作", "室内", "低体力"],
+    "why_recommended": "离家近、体力消耗低，适合孩子体验手作，也适合家长轻松陪伴。",
+    "mock_address": "上海市浦东新区民生路 600 号"
+  },
+  {
+    "id": "poi_friends_001",
+    "name": "梧桐桌游茶空间",
+    "type": "board_game_cafe",
+    "distance_km": 2.9,
+    "duration_minutes": 120,
+    "child_friendly": false,
+    "tags": ["朋友聚会", "桌游", "聊天", "交通方便"],
+    "why_recommended": "适合朋友饭后继续聊天，桌游和茶饮能自然延长聚会时间。",
+    "mock_address": "上海市静安区愚园路 320 号"
+  },
+  {
+    "id": "poi_friends_002",
+    "name": "城市观景露台",
+    "type": "city_walk",
+    "distance_km": 4.7,
+    "duration_minutes": 45,
+    "child_friendly": false,
+    "tags": ["朋友聚会", "夜景", "散步", "拍照"],
+    "why_recommended": "适合朋友聚餐前后短暂停留，时间弹性大，不需要复杂预约。",
+    "mock_address": "上海市静安区南京西路 1600 号"
+  }
+]

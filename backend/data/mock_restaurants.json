@@ -1,0 +1,80 @@
+[
+  {
+    "id": "restaurant_family_001",
+    "name": "青禾轻食家庭餐厅",
+    "cuisine": "light_food",
+    "distance_km": 2.7,
+    "avg_price": 88,
+    "low_calorie": true,
+    "family_friendly": true,
+    "queue_minutes": 10,
+    "tags": ["轻食", "低卡", "儿童椅", "少排队"],
+    "why_recommended": "低卡餐品选择多，有儿童椅和家庭座位，排队时间短，适合亲子行程收尾。",
+    "mock_address": "上海市浦东新区花木路 1378 号"
+  },
+  {
+    "id": "restaurant_family_002",
+    "name": "麦田蔬食小馆",
+    "cuisine": "vegetarian",
+    "distance_km": 3.9,
+    "avg_price": 96,
+    "low_calorie": true,
+    "family_friendly": true,
+    "queue_minutes": 15,
+    "tags": ["蔬食", "低卡", "安静", "亲子友好"],
+    "why_recommended": "菜品清淡，环境安静，适合有减脂需求的成人和孩子一起用餐。",
+    "mock_address": "上海市浦东新区丁香路 1188 号"
+  },
+  {
+    "id": "restaurant_family_003",
+    "name": "暖橙亲子简餐",
+    "cuisine": "family_casual",
+    "distance_km": 4.4,
+    "avg_price": 78,
+    "low_calorie": false,
+    "family_friendly": true,
+    "queue_minutes": 8,
+    "tags": ["亲子", "简餐", "儿童餐", "近"],
+    "why_recommended": "儿童餐选择丰富，等位时间短，适合作为亲子备选餐厅。",
+    "mock_address": "上海市浦东新区迎春路 900 号"
+  },
+  {
+    "id": "restaurant_family_004",
+    "name": "白露低卡沙拉厨房",
+    "cuisine": "salad",
+    "distance_km": 5.1,
+    "avg_price": 72,
+    "low_calorie": true,
+    "family_friendly": false,
+    "queue_minutes": 5,
+    "tags": ["低卡", "沙拉", "快餐", "少排队"],
+    "why_recommended": "低卡目标匹配度高，出餐快，可作为减脂优先但亲子友好度较弱的备选。",
+    "mock_address": "上海市浦东新区世纪大道 1200 号"
+  },
+  {
+    "id": "restaurant_friends_001",
+    "name": "弄堂小聚 Bistro",
+    "cuisine": "fusion",
+    "distance_km": 2.1,
+    "avg_price": 158,
+    "low_calorie": false,
+    "family_friendly": false,
+    "queue_minutes": 12,
+    "tags": ["朋友聚会", "聊天", "交通方便", "人均适中"],
+    "why_recommended": "适合朋友聚餐聊天，位置靠近地铁，价格在聚会预算内。",
+    "mock_address": "上海市静安区愚园路 68 号"
+  },
+  {
+    "id": "restaurant_friends_002",
+    "name": "清酌日式食堂",
+    "cuisine": "japanese",
+    "distance_km": 3.4,
+    "avg_price": 132,
+    "low_calorie": true,
+    "family_friendly": false,
+    "queue_minutes": 18,
+    "tags": ["朋友聚会", "日料", "清淡", "适合聊天"],
+    "why_recommended": "菜品清淡，环境不吵，适合朋友晚餐和轻松聊天。",
+    "mock_address": "上海市静安区南京西路 1000 号"
+  }
+]

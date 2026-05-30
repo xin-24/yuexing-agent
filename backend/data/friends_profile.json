@@ -1,0 +1,16 @@
+{
+  "id": "friends",
+  "display_name": "朋友聚会 Profile",
+  "demo_message": "今晚想和朋友吃饭聊天，别太贵，最好交通方便，帮我快速安排一下",
+  "home_area": "上海静安寺",
+  "group_size": 4,
+  "default_constraints": {
+    "time_window": "18:30-21:30",
+    "max_distance_km": 6,
+    "travel_mode": "metro_or_taxi",
+    "restaurant_need": ["good_for_group", "moderate_price"],
+    "poi_need": ["chat_friendly", "easy_transport"],
+    "budget_per_person": 180
+  },
+  "preferences": ["交通方便", "适合聊天", "排队时间短", "可快速切换场景"]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "family",
+  "display_name": "亲子家庭半日出行",
+  "demo_message": "今天下午想带 5 岁孩子出去玩，老婆在减肥，别太远，帮我安排一下",
+  "home_area": "上海浦东世纪公园",
+  "members": [
+    {
+      "role": "father",
+      "label": "爸爸",
+      "preferences": ["少折腾", "距离近", "可直接确认"]
+    },
+    {
+      "role": "mother",
+      "label": "妈妈",
+      "preferences": ["低卡", "轻食", "环境安静"]
+    },
+    {
+      "role": "child",
+      "label": "5 岁孩子",
+      "age": 5,
+      "preferences": ["互动体验", "安全", "室内优先"]
+    }
+  ],
+  "default_constraints": {
+    "time_window": "14:00-18:00",
+    "max_distance_km": 8,
+    "travel_mode": "taxi_or_walk",
+    "restaurant_need": ["low_calorie", "family_friendly"],
+    "poi_need": ["child_friendly", "afternoon_available"],
+    "budget_per_person": 150
+  }
+}
