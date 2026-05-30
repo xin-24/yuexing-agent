@@ -1,9 +1,10 @@
-from typing import Literal
+from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
+from services.executor import ExecutionError, execute_plan
 from services.intent_parser import parse_intent
 from services.planner import PlanningError, create_plan
 
@@ -44,3 +45,23 @@ def plan_trip(request: PlanRequest) -> dict:
         raise HTTPException(status_code=404, detail=str(error)) from error
 
     return {"intent": intent, "trace": trace, "plan": plan}
+
+
+class ExecuteRequest(BaseModel):
+    plan_id: str = Field(min_length=1)
+    plan: dict[str, Any]
+
+    @field_validator("plan_id")
+    @classmethod
+    def validate_plan_id(cls, plan_id: str) -> str:
+        if not plan_id.strip():
+            raise ValueError("plan_id must not be blank")
+        return plan_id.strip()
+
+
+@app.post("/api/execute")
+def execute_trip(request: ExecuteRequest) -> dict:
+    try:
+        return execute_plan(request.plan_id, request.plan)
+    except ExecutionError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
