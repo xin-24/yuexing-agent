@@ -1,5 +1,10 @@
 import { type FormEvent, useRef, useState } from "react";
-import { createPlan, type TripPlan } from "./api/client";
+import {
+  createPlan,
+  executePlan,
+  type ExecuteResponse,
+  type TripPlan,
+} from "./api/client";
 import {
   AgentTrace,
   type AgentTraceItem,
@@ -24,9 +29,13 @@ function App() {
   const [message, setMessage] = useState(demoMessages.family);
   const [traceItems, setTraceItems] = useState<AgentTraceItem[]>([]);
   const [plan, setPlan] = useState<TripPlan | null>(null);
+  const [executeResult, setExecuteResult] = useState<ExecuteResponse | null>(null);
   const [isPlanning, setIsPlanning] = useState(false);
+  const [isExecuting, setIsExecuting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [executeErrorMessage, setExecuteErrorMessage] = useState("");
   const traceRunId = useRef(0);
+  const isBusy = isPlanning || isExecuting;
 
   function handleScenarioChange(nextScenario: Scenario) {
     if (nextScenario === scenario) {
@@ -37,7 +46,9 @@ function App() {
     setMessage(demoMessages[nextScenario]);
     setTraceItems([]);
     setPlan(null);
+    setExecuteResult(null);
     setErrorMessage("");
+    setExecuteErrorMessage("");
   }
 
   async function revealTrace(items: string[], runId: number) {
@@ -81,7 +92,9 @@ function App() {
     traceRunId.current = runId;
     setIsPlanning(true);
     setPlan(null);
+    setExecuteResult(null);
     setErrorMessage("");
+    setExecuteErrorMessage("");
     setTraceItems([
       {
         id: `${runId}-starting`,
@@ -111,6 +124,24 @@ function App() {
     }
   }
 
+  async function handleExecute() {
+    if (!plan || isExecuting || executeResult) {
+      return;
+    }
+
+    setIsExecuting(true);
+    setExecuteErrorMessage("");
+
+    try {
+      const result = await executePlan({ plan_id: plan.plan_id, plan });
+      setExecuteResult(result);
+    } catch {
+      setExecuteErrorMessage("执行失败，请确认后端服务已启动后重试。");
+    } finally {
+      setIsExecuting(false);
+    }
+  }
+
   return (
     <main className="app-shell">
       <section className="input-panel">
@@ -119,7 +150,7 @@ function App() {
           <h1>本地生活规划执行 Demo</h1>
         </div>
         <ScenarioSwitch
-          disabled={isPlanning}
+          disabled={isBusy}
           value={scenario}
           onChange={handleScenarioChange}
         />
@@ -129,6 +160,7 @@ function App() {
           </label>
           <textarea
             className="request-input"
+            disabled={isBusy}
             id="trip-request"
             onChange={(event) => setMessage(event.target.value)}
             placeholder="请输入时间、同行人和偏好，例如：今天下午带孩子出去玩，别太远。"
@@ -142,7 +174,7 @@ function App() {
           ) : null}
           <button
             className="primary-button"
-            disabled={isPlanning || !message.trim()}
+            disabled={isBusy || !message.trim()}
             type="submit"
           >
             {isPlanning ? "正在生成方案..." : "生成方案"}
@@ -155,7 +187,14 @@ function App() {
       </section>
 
       <section className="plan-panel">
-        <PlanCard isLoading={isPlanning} plan={plan} />
+        <PlanCard
+          errorMessage={executeErrorMessage}
+          isExecuted={executeResult?.status === "success"}
+          isExecuting={isExecuting}
+          isLoading={isPlanning}
+          plan={plan}
+          onExecute={handleExecute}
+        />
       </section>
 
       <section className="summary-panel">

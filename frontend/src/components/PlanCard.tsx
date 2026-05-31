@@ -1,8 +1,12 @@
 import type { PlanStop, TripPlan } from "../api/client";
 
 interface PlanCardProps {
+  errorMessage: string;
+  isExecuted: boolean;
+  isExecuting: boolean;
   isLoading: boolean;
   plan: TripPlan | null;
+  onExecute: () => void;
 }
 
 const stopKindLabels: Record<PlanStop["kind"], string> = {
@@ -55,7 +59,14 @@ function StopCard({ stop }: { stop: PlanStop }) {
   );
 }
 
-export function PlanCard({ isLoading, plan }: PlanCardProps) {
+export function PlanCard({
+  errorMessage,
+  isExecuted,
+  isExecuting,
+  isLoading,
+  plan,
+  onExecute,
+}: PlanCardProps) {
   return (
     <div>
       <h2>行程方案</h2>
@@ -78,8 +89,27 @@ export function PlanCard({ isLoading, plan }: PlanCardProps) {
               <li key={note}>{note}</li>
             ))}
           </ul>
-          <button className="primary-button" type="button" disabled>
-            确认执行
+          {isExecuted ? (
+            <p className="execute-feedback success" role="status">
+              行程已确认，Mock 购票、预约和消息通知均已完成。
+            </p>
+          ) : null}
+          {errorMessage ? (
+            <p className="execute-feedback error" role="alert">
+              {errorMessage}
+            </p>
+          ) : null}
+          <button
+            className="primary-button"
+            disabled={isExecuting || isExecuted}
+            onClick={onExecute}
+            type="button"
+          >
+            {isExecuting
+              ? "正在执行..."
+              : isExecuted
+                ? "执行已完成"
+                : "确认执行"}
           </button>
         </div>
       ) : (

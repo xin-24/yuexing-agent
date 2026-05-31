@@ -38,7 +38,30 @@ export interface PlanResponse {
 
 export interface ExecuteRequest {
   plan_id: string;
-  plan: unknown;
+  plan: TripPlan;
+}
+
+export interface ExecuteAction {
+  action_type: "message_notification" | "restaurant_booking" | "ticket_purchase";
+  confirmation_no: string;
+  content?: string;
+  detail: string;
+  status: "success";
+  target: string;
+}
+
+export interface ExecuteResponse {
+  actions: ExecuteAction[];
+  status: "success";
+  summary: {
+    activity: string;
+    completed_action_count: number;
+    message: string;
+    notification_target: string;
+    plan_id: string;
+    restaurant: string;
+    title: string;
+  };
 }
 
 async function request<T>(path: string, options: RequestInit): Promise<T> {
@@ -65,7 +88,7 @@ export function createPlan(payload: PlanRequest) {
 }
 
 export function executePlan(payload: ExecuteRequest) {
-  return request("/api/execute", {
+  return request<ExecuteResponse>("/api/execute", {
     method: "POST",
     body: JSON.stringify(payload),
   });
