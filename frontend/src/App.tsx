@@ -198,7 +198,7 @@ function App() {
       </section>
 
       <section className="summary-panel">
-        <ExecuteSummary />
+        <ExecuteSummary isExecuting={isExecuting} result={executeResult} />
       </section>
     </main>
   );
