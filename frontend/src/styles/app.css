@@ -65,6 +65,10 @@ h2 {
   margin-bottom: 16px;
 }
 
+h3 {
+  margin: 0;
+}
+
 .scenario-section {
   margin-bottom: 16px;
 }
@@ -257,9 +261,130 @@ h2 {
   line-height: 1.7;
 }
 
+.plan-card,
 .plan-placeholder {
   display: grid;
   gap: 16px;
+}
+
+.plan-overview {
+  border-radius: 8px;
+  padding: 14px;
+  background: #ecfdf3;
+}
+
+.plan-overview h3 {
+  color: #145c49;
+  font-size: 18px;
+}
+
+.plan-overview p:last-child {
+  margin: 8px 0 0;
+  color: #54756b;
+  font-size: 14px;
+}
+
+.plan-status {
+  margin-bottom: 6px;
+  color: #24745d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.plan-stops {
+  display: grid;
+  gap: 12px;
+}
+
+.plan-stop {
+  border: 1px solid #e2e6ea;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.plan-stop-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.plan-stop-heading time {
+  color: #475467;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.plan-stop-kind,
+.plan-tags span {
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: #475467;
+  background: #f2f4f7;
+  font-size: 12px;
+}
+
+.plan-stop-kind.activity {
+  color: #175cd3;
+  background: #eff8ff;
+}
+
+.plan-stop-kind.restaurant {
+  color: #b54708;
+  background: #fffaeb;
+}
+
+.plan-stop-address {
+  margin: 6px 0 12px;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.plan-stop-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 12px;
+}
+
+.plan-stop-meta div {
+  display: grid;
+  gap: 2px;
+}
+
+.plan-stop-meta dt {
+  color: #667085;
+  font-size: 12px;
+}
+
+.plan-stop-meta dd {
+  margin: 0;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.plan-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.plan-reason {
+  margin: 12px 0 0;
+  color: #475467;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.plan-notes {
+  margin: 0;
+  padding-left: 18px;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 @media (max-width: 900px) {

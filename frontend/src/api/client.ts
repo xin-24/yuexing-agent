@@ -7,10 +7,33 @@ export interface PlanRequest {
   message: string;
 }
 
+export interface PlanStop {
+  address: string;
+  avg_price?: number;
+  distance_km: number;
+  duration_minutes?: number;
+  kind: "activity" | "restaurant";
+  name: string;
+  queue_minutes?: number;
+  tags: string[];
+  time: string;
+  why_recommended: string;
+}
+
+export interface TripPlan {
+  home_area: string;
+  notes: string[];
+  plan_id: string;
+  scenario: Scenario;
+  stops: PlanStop[];
+  time_window: string;
+  title: string;
+}
+
 export interface PlanResponse {
   intent: Record<string, unknown>;
   trace: string[];
-  plan: Record<string, unknown>;
+  plan: TripPlan;
 }
 
 export interface ExecuteRequest {

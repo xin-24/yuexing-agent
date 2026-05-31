@@ -1,5 +1,5 @@
 import { type FormEvent, useRef, useState } from "react";
-import { createPlan } from "./api/client";
+import { createPlan, type TripPlan } from "./api/client";
 import {
   AgentTrace,
   type AgentTraceItem,
@@ -23,6 +23,7 @@ function App() {
   const [scenario, setScenario] = useState<Scenario>("family");
   const [message, setMessage] = useState(demoMessages.family);
   const [traceItems, setTraceItems] = useState<AgentTraceItem[]>([]);
+  const [plan, setPlan] = useState<TripPlan | null>(null);
   const [isPlanning, setIsPlanning] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const traceRunId = useRef(0);
@@ -35,6 +36,7 @@ function App() {
     setScenario(nextScenario);
     setMessage(demoMessages[nextScenario]);
     setTraceItems([]);
+    setPlan(null);
     setErrorMessage("");
   }
 
@@ -78,6 +80,7 @@ function App() {
     const runId = traceRunId.current + 1;
     traceRunId.current = runId;
     setIsPlanning(true);
+    setPlan(null);
     setErrorMessage("");
     setTraceItems([
       {
@@ -90,7 +93,11 @@ function App() {
     try {
       const response = await createPlan({ scenario, message: trimmedMessage });
       await revealTrace(response.trace, runId);
+      if (runId === traceRunId.current) {
+        setPlan(response.plan);
+      }
     } catch {
+      setPlan(null);
       setTraceItems([
         {
           id: `${runId}-error`,
@@ -148,7 +155,7 @@ function App() {
       </section>
 
       <section className="plan-panel">
-        <PlanCard />
+        <PlanCard isLoading={isPlanning} plan={plan} />
       </section>
 
       <section className="summary-panel">
