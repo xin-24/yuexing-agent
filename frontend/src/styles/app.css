@@ -170,8 +170,85 @@ h2 {
 }
 
 .trace-list {
-  padding-left: 20px;
-  line-height: 1.8;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 24px;
+}
+
+.trace-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.trace-heading h2 {
+  margin-bottom: 0;
+}
+
+.trace-summary,
+.trace-status {
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: #667085;
+  background: #f2f4f7;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.trace-summary.running,
+.trace-item.running .trace-status {
+  color: #9a6700;
+  background: #fef3c7;
+}
+
+.trace-summary.completed {
+  color: #24745d;
+  background: #ecfdf3;
+}
+
+.trace-summary.error {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.trace-item {
+  border: 1px solid #e2e6ea;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #344054;
+}
+
+.trace-item::marker {
+  color: #24745d;
+  font-weight: 700;
+}
+
+.trace-item p {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.trace-item.completed .trace-status {
+  color: #24745d;
+  background: #ecfdf3;
+}
+
+.trace-item.running {
+  border-color: #f5c451;
+  background: #fffbeb;
+}
+
+.trace-item.error {
+  border-color: #fda29b;
+  background: #fef3f2;
+}
+
+.trace-item.error .trace-status {
+  color: #b42318;
+  background: #fee4e2;
 }
 
 .empty-state,

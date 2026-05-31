@@ -1,6 +1,9 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { createPlan } from "./api/client";
-import { AgentTrace } from "./components/AgentTrace";
+import {
+  AgentTrace,
+  type AgentTraceItem,
+} from "./components/AgentTrace";
 import { ExecuteSummary } from "./components/ExecuteSummary";
 import { PlanCard } from "./components/PlanCard";
 import { ScenarioSwitch, type Scenario } from "./components/ScenarioSwitch";
@@ -10,12 +13,19 @@ const demoMessages: Record<Scenario, string> = {
   friends: "今晚想和朋友吃饭聊天，别太贵，最好交通方便，帮我快速安排一下",
 };
 
+const TRACE_STEP_DELAY_MS = 360;
+
+function wait(milliseconds: number) {
+  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+}
+
 function App() {
   const [scenario, setScenario] = useState<Scenario>("family");
   const [message, setMessage] = useState(demoMessages.family);
-  const [traceItems, setTraceItems] = useState<string[]>([]);
+  const [traceItems, setTraceItems] = useState<AgentTraceItem[]>([]);
   const [isPlanning, setIsPlanning] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const traceRunId = useRef(0);
 
   function handleScenarioChange(nextScenario: Scenario) {
     if (nextScenario === scenario) {
@@ -28,6 +38,34 @@ function App() {
     setErrorMessage("");
   }
 
+  async function revealTrace(items: string[], runId: number) {
+    for (const [index, text] of items.entries()) {
+      if (runId !== traceRunId.current) {
+        return;
+      }
+
+      setTraceItems([
+        ...items.slice(0, index).map((completedText, completedIndex) => ({
+          id: `${runId}-${completedIndex}`,
+          status: "completed" as const,
+          text: completedText,
+        })),
+        { id: `${runId}-${index}`, status: "running", text },
+      ]);
+      await wait(TRACE_STEP_DELAY_MS);
+    }
+
+    if (runId === traceRunId.current) {
+      setTraceItems(
+        items.map((text, index) => ({
+          id: `${runId}-${index}`,
+          status: "completed",
+          text,
+        })),
+      );
+    }
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmedMessage = message.trim();
@@ -37,14 +75,29 @@ function App() {
       return;
     }
 
+    const runId = traceRunId.current + 1;
+    traceRunId.current = runId;
     setIsPlanning(true);
     setErrorMessage("");
+    setTraceItems([
+      {
+        id: `${runId}-starting`,
+        status: "running",
+        text: "正在提交需求并启动规划流程",
+      },
+    ]);
 
     try {
       const response = await createPlan({ scenario, message: trimmedMessage });
-      setTraceItems(response.trace);
+      await revealTrace(response.trace, runId);
     } catch {
-      setTraceItems([]);
+      setTraceItems([
+        {
+          id: `${runId}-error`,
+          status: "error",
+          text: "规划流程中断：未能获取行程方案",
+        },
+      ]);
       setErrorMessage("方案生成失败，请确认后端服务已启动后重试。");
     } finally {
       setIsPlanning(false);
@@ -91,7 +144,7 @@ function App() {
       </section>
 
       <section className="trace-panel">
-        <AgentTrace items={traceItems} />
+        <AgentTrace isRunning={isPlanning} items={traceItems} />
       </section>
 
       <section className="plan-panel">
